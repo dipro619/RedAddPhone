@@ -38,7 +38,7 @@ class FocusViewModel(app: Application) : AndroidViewModel(app) {
 
     fun changeWork(delta: Int) { workMin = (workMin + delta).coerceIn(5, 90); prefs.pomodoroWorkMin = workMin }
     fun changeBreak(delta: Int) { breakMin = (breakMin + delta).coerceIn(1, 30); prefs.pomodoroBreakMin = breakMin }
-    fun setDnd(on: Boolean) { dnd = on; prefs.focusDnd = on }
+    fun updateDnd(on: Boolean) { dnd = on; prefs.focusDnd = on }
 
     fun start() = FocusService.start(getApplication<Application>(), workMin, breakMin, dnd)
     fun stop() = FocusService.stop(getApplication<Application>())

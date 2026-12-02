@@ -41,14 +41,14 @@ class FitnessViewModel(app: Application) : AndroidViewModel(app) {
 
     fun changeGoal(delta: Int) { stepGoal = (stepGoal + delta).coerceIn(2_000, 30_000); prefs.stepGoal = stepGoal }
 
-    fun setStepTracking(on: Boolean) {
+    fun updateStepTracking(on: Boolean) {
         stepTracking = on
         prefs.stepTracking = on
         if (on) StepCounterService.start(getApplication<Application>()) else StepCounterService.stop(getApplication<Application>())
     }
 
     fun setEye(on: Boolean) { eyeReminder = on; prefs.eyeReminder = on; ReminderScheduler.sync(getApplication<Application>()) }
-    fun setHydration(on: Boolean) { hydration = on; prefs.hydrationReminder = on; ReminderScheduler.sync(getApplication<Application>()) }
+    fun updateHydration(on: Boolean) { hydration = on; prefs.hydrationReminder = on; ReminderScheduler.sync(getApplication<Application>()) }
 
     fun toggleChallenge(c: EcoChallenge, done: Boolean) { viewModelScope.launch { repo.setChallengeDone(c, done) } }
     fun addCycling(km: Float) { viewModelScope.launch { repo.addCycling(km) } }

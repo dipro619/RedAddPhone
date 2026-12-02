@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RedAddPhone</string>
+    <string name="accessibility_description">RedAddPhone detects which app is open so it can show your mindful pause and enforce the daily limits you set. It never reads screen content or typed text.</string>
+</resources>

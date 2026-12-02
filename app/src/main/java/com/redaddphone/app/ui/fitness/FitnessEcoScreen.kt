@@ -34,7 +34,7 @@ fun FitnessEcoScreen(vm: FitnessViewModel = viewModel()) {
     val lifetime by vm.lifetimeEco.collectAsStateWithLifecycle()
 
     val activityLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) vm.setStepTracking(true)
+        if (ok) vm.updateStepTracking(true)
     }
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
@@ -80,8 +80,8 @@ fun FitnessEcoScreen(vm: FitnessViewModel = viewModel()) {
                         Text("Uses the hardware step counter", fontSize = 12.sp, color = TextMuted)
                     }
                     GlowSwitch(vm.stepTracking) { on ->
-                        if (!on) vm.setStepTracking(false)
-                        else if (Permissions.activityRecognition(ctx)) vm.setStepTracking(true)
+                        if (!on) vm.updateStepTracking(false)
+                        else if (Permissions.activityRecognition(ctx)) vm.updateStepTracking(true)
                         else activityLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION)
                     }
                 }
@@ -178,7 +178,7 @@ fun FitnessEcoScreen(vm: FitnessViewModel = viewModel()) {
                         Text("Hydration reminder")
                         Text("Every 2 hours between 8:00 and 22:00", fontSize = 12.sp, color = TextMuted)
                     }
-                    GlowSwitch(vm.hydration) { vm.setHydration(it); if (it) askNotifications() }
+                    GlowSwitch(vm.hydration) { vm.updateHydration(it); if (it) askNotifications() }
                 }
             }
         }

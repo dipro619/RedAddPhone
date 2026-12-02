@@ -84,7 +84,7 @@ fun FocusLimitsScreen(vm: FocusViewModel = viewModel()) {
                         }
                         GlowSwitch(vm.dnd) { on ->
                             if (on && !Permissions.dnd(ctx)) ctx.startActivity(Permissions.dndIntent())
-                            else vm.setDnd(on)
+                            else vm.updateDnd(on)
                         }
                     }
                     Spacer(Modifier.height(8.dp))
